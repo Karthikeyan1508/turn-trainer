@@ -1,0 +1,203 @@
+/* Train My Route · scan report */
+#studio:has(.scanner){width:min(1010px,95vw)}
+#tripUI:has(.scanner){grid-template-columns:1fr 1fr;min-height:0}
+.scanner,.scanRight{min-width:0;display:flex;flex-direction:column}
+.scanner{background:#161a1e;padding:26px 30px 24px}
+.scanHeading,.routeStats,.coachTop,.scanRoute>div,.scanActions,.turnRow,.scanItem,.scanSwitch,.coachOpen,.modeSelect,.sampleRow,.scanSwitch button,.focusLabel{display:flex;align-items:center}
+.scanHeading{gap:9px;color:#c0ff59;font-weight:590;font-size:15px}
+.scanHeading span{margin-left:auto;color:#909ca5;font-size:12px;font-weight:480}
+.scanResult{display:flex;align-items:center;gap:22px;padding:18px 0}
+.scanGauge{width:118px;position:relative;display:grid;place-items:center;flex:none;line-height:1}
+.scanGauge svg{display:block;width:100%;filter:drop-shadow(0 0 5px #c0ff591c)}
+.scanGauge strong,.scanGauge small{position:absolute}
+.scanGauge strong{font:800 39px/1 var(--heading);letter-spacing:-.065em;top:31%}
+.scanGauge small{top:72%;font-size:11px;color:#aab4bd}
+.suite .scanResult h2{font-size:clamp(27px,2.5vw,36px);margin:0 0 9px;letter-spacing:-.048em}
+.routeStats{gap:6px;font-size:14px;font-weight:540}
+.routeStats svg{color:#adbac4;width:15px;height:15px}
+.routeStats svg+svg{margin-left:10px}
+.scanCount{margin-top:5px;font-size:13px;color:#aab4bf}
+.scanSwitch{gap:4px;border-radius:12px;border:1px solid #ffffff0f;padding:4px;background:#0e1115}
+.scanSwitch button{flex:1;gap:7px;font-size:13px;color:#a7b0bc;height:34px;border-radius:8px;font-weight:550}
+.scanSwitch svg{width:14px;height:14px}
+.scanSwitch button[aria-pressed=true]{color:white;background:#282f35;box-shadow:0 1px 4px #0003}
+.scanSwitch b{color:var(--lime);font-size:12px}
+.scanList{flex:1;margin-top:12px;min-height:210px;max-height:325px;overflow:auto;scrollbar-width:thin;scrollbar-color:#424b53 transparent}
+.scanItem{padding:0 10px;height:58px;border:1px solid transparent;border-radius:11px;gap:10px;position:relative}
+.scanItem+.scanItem{margin-top:3px}
+.scanItem:hover{background:#ffffff05}
+.scanItem.selected{background:#c0ff590c;border-color:#c0ff5945}
+.turnRow{flex:1;min-width:0;gap:12px;text-align:left;justify-content:start;height:100%}
+.turnRow b{font-size:13px;font-weight:630;flex:none;background:#262d33;color:#dbe0e4;border:1px solid #ffffff12;border-radius:8px;display:grid;place-items:center;width:28px;height:28px}
+.selected .turnRow b{background:var(--lime);color:#0f1510}
+.turnRow span{min-width:0}
+.turnRow strong,.turnRow small,.scanRoute strong{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block}
+.turnRow strong{font-size:15px;font-weight:585;line-height:1.28}
+.turnRow small{font-size:12px;color:#aeb6c0;margin-top:3px}
+.turnRow svg{width:13px;height:13px;display:inline;vertical-align:-2px;margin-right:5px}
+.turnRow time{margin-left:auto;font-size:12px;color:#c1c9cf;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scanItem .startHere{width:34px;height:34px;border:1px solid #ffffff21;background:#ffffff06;border-radius:9px;color:#e6ebef;padding:0}
+.scanItem .startHere svg,.scanActions #driveTrip svg{fill:currentColor;width:14px;height:14px}
+.scanItem.selected .startHere{color:var(--lime);border-color:#c0ff593f}
+.scanItem .startHere:hover{background:var(--lime);color:#11180d}
+.scanActions{gap:10px;margin-top:auto;padding-top:18px}
+#tripUI .scanActions #driveTrip{width:auto;flex:1;min-width:0}
+#coachSettings .langSelect button{padding:0 14px}
+.scanMap .trace{animation:none}
+.scanMap .chart [data-pin] circle{transition:fill .15s,stroke .15s}
+#tripUI .scanActions button{height:47px;border-radius:11px;margin:0;gap:9px}
+#startTrip{border:1px solid #ffffff29;background:#21272d;padding:0 17px;color:white;font-size:14px}
+#startTrip:hover,.coachTop button:hover,.sampleRow button:hover{background:#30393f}
+.factors{padding:3px 8px}
+.factors>div+div{margin-top:12px}
+.factors>div>div:first-child{display:flex;justify-content:space-between;font-size:13px;color:#c5d0d8}
+.factors strong{font-weight:560;color:white}
+.factorBar{margin:5px 0;height:4px;border-radius:4px;background:#ffffff12}
+.factorBar i{display:block;background:var(--lime);height:100%;border-radius:inherit}
+.factors small,.scanNote,.voiceNote{display:block;color:#a6b1bb;font-size:12px;line-height:1.35}
+.scanNote{border-top:var(--stroke);padding-top:10px}
+.scanRight{isolation:isolate;background:radial-gradient(ellipse at 52% 35%,#203937,#101b22 55%,#0b1218);border-left:var(--stroke);position:relative;padding:26px}
+.scanRight:before{position:absolute;content:"";inset:0;z-index:-1;background-image:linear-gradient(#d0fff209 1px,transparent 1px),linear-gradient(90deg,#d0fff209 1px,transparent 1px);background-size:29px 29px;mask-image:linear-gradient(transparent,#000 25%,#000 65%,transparent)}
+.scanRoute{padding-right:31px}
+.scanRoute>div{gap:8px;font-size:15px}
+.scanRoute strong{font-weight:580;max-width:65%}
+.scanRoute svg{width:16px;color:var(--lime)}
+#editTrip{font-size:13px;color:#abb7bf;margin-top:4px;text-decoration:underline;text-underline-offset:3px}
+#editTrip:hover{color:var(--lime)}
+.scanMap{flex:1;min-height:185px;position:relative;margin:0 -12px}
+.scanMap .chart{position:absolute;inset:0;background:none;box-shadow:none;padding:0}
+.scanMap .chartHead,.scanMap small,.scanMap .chart:before{display:none}
+.scanMap .chart svg{max-height:100%;height:100%;width:100%}
+.scanMap [data-pin]{cursor:pointer;outline:none}
+.scanMap [data-pin] circle{fill:#d6e3e9}
+.scanMap [data-pin]:hover circle,.scanMap [data-pin].picked circle{fill:var(--lime);stroke:#bcff594a;stroke-width:13px;paint-order:stroke}
+.scanMap .trace{stroke-width:5px}
+.coachCard,#coachStrip,#quizCoach{background:linear-gradient(120deg,#1a252a,#141b20);border:1px solid #ffffff22;border-radius:17px;box-shadow:0 8px 26px #0002}
+.coachCard{padding:16px 18px}
+.coachTop{gap:8px;justify-content:flex-start;line-height:1.25}
+.coachMark{display:grid;place-items:center;color:var(--lime);width:32px;height:32px;border-radius:10px;background:#c0ff5914;flex:none}
+.coachMark.speaking{animation:coachPulse .84s ease-in-out infinite alternate}
+@keyframes coachPulse{to{box-shadow:0 0 0 4px #c0ff5917,inset 0 0 12px #c0ff591a}}
+.coachTop strong{font-size:15px;font-weight:620;letter-spacing:-.02em}
+.coachTop>span{font-size:12px;color:#a9b7bd}
+.coachTop button,.sampleRow button{border-radius:9px;height:34px;min-width:34px;padding:0;color:#d6e0e5}
+.coachTop button svg,.sampleRow button svg{width:17px;height:17px}
+.coachTop .voicePlay,.coachTop button:not(.coachOpen):first-of-type,.sampleRow span+.voicePlay{margin-left:auto}
+.coachTop .voicePlay+.coachOptions{margin-left:-4px}
+.focusLabel{color:var(--lime);margin:12px 0 5px;font-size:12px;font-weight:580}
+.focusLabel{white-space:nowrap;gap:12px}
+.focusLabel span{margin-left:auto;color:#adbbc2;overflow:hidden;text-overflow:ellipsis;font-weight:470}
+.scanBreakdown{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-bottom:16px;order:0}
+.scanBreakdown span{border-radius:7px;background:#ffffff08;border:1px solid #e3f7ff13;padding:4px 8px;color:#b6c5cc;font-size:12px}
+.scanBreakdown b{color:#f4f7fa;font-weight:600}
+.suite .coachCard p{font-size:14px;line-height:1.44;color:#edf0f1;margin:6px 0;overflow-wrap:anywhere}
+.coachCard #focusTrip{width:100%;height:42px;font-size:14px;color:#d8ff9c;border:1px solid #c0ff5940;background:#c0ff590c;border-radius:10px;margin-top:9px;padding:0 12px;font-weight:580;gap:8px;justify-content:flex-start}
+#focusTrip svg{width:17px}
+#focusTrip span{margin-left:auto;font-size:12px;color:#b8c9b2}
+.coachCard #focusTrip:hover{background:#c0ff5922}
+.enableCoach{font-size:13px;color:var(--lime);margin:12px 0}
+#coachSettings{width:min(430px,94vw);padding:25px;max-height:92dvh;overflow:auto;text-align:left}
+#coachSettings .coachTop h2{font-size:22px}
+#coachSettings .coachTop button{margin-left:auto}
+#coachSettings p{font-size:14px;line-height:1.42;margin:13px 0 19px}
+#coachSettings fieldset{padding:0;margin:0 0 18px;border:none;min-width:0}
+#coachSettings legend{font-size:13px;font-weight:530;margin-bottom:8px;letter-spacing:0}
+.modeSelect,.langSelect{gap:5px}
+.langSelect{display:grid;grid-template-columns:1fr 1fr}
+#coachSettings fieldset button{flex:1;border-radius:10px;font-size:14px;font-weight:520;color:#bdc7d0;border:var(--stroke);background:#ffffff04;height:42px}
+#coachSettings fieldset button svg{width:16px}
+#coachSettings fieldset button[aria-pressed=true]{border-color:#c0ff5980;background:#c0ff5910;color:var(--lime)}
+#coachSettings .langSelect button{justify-content:space-between}
+.sampleRow{gap:10px;justify-content:space-between;font-size:12px;color:#bdc4ce;line-height:1.4;min-height:34px}
+.sampleRow button{padding:0 9px;color:var(--lime);font-size:13px}
+.learnInfo{border-top:var(--stroke);margin-top:14px;padding-top:15px}
+.learnInfo strong{font-size:14px;font-weight:560}
+#coachSettings .learnInfo p{font-size:13px;margin:4px 0 12px}
+.erase{font-size:13px;color:#ffc3aa;margin-bottom:10px}
+/* In-drive captions and coach */
+#coachStrip{position:absolute;top:calc(var(--pad) + 60px);right:var(--pad);pointer-events:auto;padding:5px 7px 5px 5px;border-radius:14px;background:#10171df0;max-width:min(325px,38vw)}
+#coachStrip[data-note=miss]{border-color:#ff9a6d9c}
+#coachStrip[data-note=miss] .coachMark{color:#ffaf7d;background:#ffaf7d1c}
+#coachStrip[data-note=correct]{border-color:#c0ff5966}
+#coachStrip .coachTop{gap:3px}
+#coachStrip .coachOpen{gap:8px;color:white;padding-right:6px}
+#coachStrip .coachOpen strong{font-size:14px}
+#coachStrip .coachOptions{margin-left:auto}
+#coachStrip .voicePlay+.coachOptions{margin-left:0}
+#coachStrip .tip{font-size:14px;font-weight:480;line-height:1.42;overflow-wrap:anywhere;margin:5px 9px 9px 10px;color:#edf1f2;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+#journey:has(#jrEnd:not([hidden])) #coachStrip{display:none}
+#journey #jrRetry{margin:0 auto 6px;display:flex;width:100%}
+#jrReview:not(:empty){font-size:14px;color:#deead5;line-height:1.45;padding:12px;margin:0 0 14px;background:#c0ff590b;border:1px solid #c0ff592b;border-radius:12px;overflow-wrap:anywhere}
+#jrEnd h2{overflow-wrap:anywhere}
+#jrReview:not(:empty):before{content:"AI coach  ·  ";color:var(--lime);font-weight:600}
+#journey #jrRestart{display:inline-flex;width:auto}
+#journey #jrEnd{max-height:80dvh;overflow:auto}
+#journey #jrDone{width:auto}
+#journey #jrTimeline.focusTrack{display:none}
+#journey #jrBar:has(.focusTrack){padding-top:12px}
+#quizCoach{color:#e2e9ed;font-size:14px;line-height:1.4;margin-top:14px;padding:13px 14px;border-radius:11px}
+#quizCoach:before{content:"AI coach  ·  ";color:var(--lime);font-weight:620}
+@media(max-width:940px){
+ .scanner{padding:24px 19px 19px}
+ .scanRight{padding:23px 15px 17px}
+ .scanResult{gap:15px}
+ .scanItem{gap:7px;padding:0 6px}
+ .turnRow{gap:9px}
+ .turnRow strong{font-size:14px}
+ .coachCard{padding:12px}
+ .coachCard .coachTop span{display:none}
+}
+@media(max-width:750px){
+ #studio:has(.scanner){width:min(495px,95vw)}
+ #tripUI:has(.scanner){display:flex;flex-direction:column}
+ .scanner,.scanRight{display:contents}
+ .scanHeading{padding:22px 62px 0 20px;order:1}
+ .scanResult{order:2;padding:10px 16px 5px}
+ .scanGauge{width:95px}
+ .scanGauge strong{font-size:30px}
+ .scanResult h2{font-size:26px}
+ .scanRoute{order:3;padding:9px 18px 0;display:flex;gap:12px;align-items:center}
+ .scanRoute>div{min-width:0;font-size:13px}
+ #editTrip{white-space:nowrap;margin:0 0 0 auto;font-size:12px}
+ .scanMap{order:4;margin:0 18px;min-height:144px;flex:none;height:20dvh;max-height:185px}
+ .scanMap .chart svg{height:100%;max-height:100%}
+ .scanBreakdown{order:5;margin:0 14px 10px}
+ .coachCard{order:5;margin:0 14px 15px}
+ .scanSwitch{order:6;margin:0 14px}
+ .scanList{order:7;overflow:visible;max-height:none;min-height:0;margin:8px 13px}
+ .scanActions{order:8;position:sticky;bottom:0;padding:12px;background:#14181dfa;border-top:var(--stroke);gap:8px}
+ .scanActions #startTrip{padding:0 11px}
+ .scanActions button#driveTrip{white-space:nowrap;padding:0 7px}
+ #tripUI .scanActions button{height:43px;font-size:14px}
+ #coachStrip{position:relative;top:auto;left:auto;right:auto;margin-top:9px;width:fit-content;max-width:100%;display:flex;gap:4px;align-items:center;border-radius:13px}
+ #coachStrip .tip{font-size:13px;margin:3px 4px;line-height:1.3;-webkit-line-clamp:4}
+ #coachStrip.hasTip .coachOpen strong{display:none}
+ #coachStrip.hasTip .coachOpen{padding:0}
+ #coachStrip.hasTip .coachTop{gap:0}
+ #coachStrip.hasTip .coachTop button{min-width:29px}
+ #coachStrip .coachMark{width:28px;height:28px;border-radius:8px}
+}
+@media(max-height:670px) and (min-width:751px){
+ .scanner{padding:18px 21px}
+ .scanResult{padding:8px 0}
+ .scanGauge{width:89px}
+ .scanGauge strong{font-size:29px}
+ .scanList{max-height:clamp(180px,100dvh - 312px,300px);min-height:0}
+ .scanRight{padding-block:17px}
+ .scanMap{min-height:125px}
+ .scanActions{padding-top:10px}
+}
+@media(max-width:370px){
+ #coachSettings{padding:19px 15px}
+ .scanHeading span{display:none}
+ .coachCard #focusTrip{font-size:13px;padding-inline:8px}
+ .turnRow time{font-size:11px}
+}
+@media(max-height:530px) and (orientation:landscape){
+ #coachStrip{position:absolute;top:56px;right:12px;left:auto;max-width:43vw;padding:4px;display:block}
+ #coachStrip .coachTop{height:30px}
+ #coachStrip .tip{font-size:12px;margin:4px 6px;-webkit-line-clamp:3}
+ #coachStrip .coachOpen strong{display:inline}
+ #jrQuiz{max-width:93vw}
+ #jrQuiz h2{font-size:19px}
+}

@@ -1,0 +1,48 @@
+/* Route preview and guidance share the dark Mappls street style. */
+.choiceMap,.scanMap{position:relative;flex:1;min-height:256px;margin:16px 0}
+.routePanel,.routeSketch,.mapSurface,.mapViewport,#jrStreet{position:absolute;inset:0}
+.routePanel{border-radius:17px;isolation:isolate;overflow:hidden;background:#0f1723;border:1px solid #ffffff21;box-shadow:0 6px 20px #04101c1f}
+.routeSketch{background:radial-gradient(ellipse at center,#1c3439,#0d1822)}
+.pcMain .routeSketch .compareLines{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0}
+.mapViewport{width:100%;height:100%;color-scheme:dark;letter-spacing:0}
+#studio .mapSurface svg{max-width:none;max-height:none}
+#studio .mapMode,#studio .mapZoom,#jrMapControls{position:absolute;background:#10181ff5;border:1px solid #ffffff24;box-shadow:0 3px 12px #07101944;z-index:2;color:#edf3f9;border-radius:12px;display:flex;align-items:center}
+#studio .mapMode{left:11px;top:11px;padding:0 11px;gap:7px;height:33px;font-size:12px;line-height:1.2;font-weight:620}
+#studio .mapMode svg,#studio .mapZoom svg{width:16px;height:16px}
+#studio .mapMode svg{color:var(--lime)}
+.mapMode i{width:13px;height:13px;border-radius:50%;border:2px solid #ffffff20;border-top-color:var(--lime);animation:jrSpin .85s infinite linear}
+#studio .mapZoom{top:11px;right:11px;flex-direction:column;padding:3px;gap:3px}
+#studio .mapZoom button,#journey #jrMapControls button{border-radius:9px;border:none;background:none;color:#e8edf3}
+#studio .mapZoom button{width:31px;height:31px;padding:0}
+#studio .mapZoom button:hover,#studio .mapMode:hover,#journey #jrMapControls button:hover{color:var(--lime);background:#2c3941}
+#studio .mapZoom button:last-child{border-top:1px solid #ffffff20}
+#jrMini{pointer-events:auto;isolation:isolate;left:var(--pad);--mapFooter:39px}
+#jrMini #jrStreet{bottom:var(--mapFooter);opacity:0;pointer-events:none;background:#101823}
+#jrMini[data-guidance=ready] #jrStreet{opacity:1}
+#jrMini[data-guidance=ready] #jrSketch{visibility:hidden}
+#jrMini #jrExpand{height:var(--mapFooter);width:100%;color:#f5f8ff;border-radius:0;display:flex;align-items:center;justify-content:flex-start;gap:6px;padding:0 10px;background:#10171ff5;cursor:pointer;font-variant-numeric:tabular-nums}
+#jrMini #jrExpand svg:nth-of-type(2),#jrMini #jrExpand svg:last-child{margin-left:auto;color:#bac7cf;width:14px}
+#jrMini #jrExpand[aria-expanded=false] svg:last-child,#jrMini #jrExpand[aria-expanded=true] svg:nth-of-type(2){display:none}
+#jrMini #jrExpand:hover{background:#25343c}
+#jrMini:not(.expanded) #jrStreet *{pointer-events:none!important}
+#jrMini:not(.expanded) #jrMapControls,#jrMini:not([data-guidance]) #jrMapControls{display:none}
+#jrMini[data-guidance=ready]:not(.expanded):after{content:"";position:absolute;inset:0 0 var(--mapFooter);cursor:zoom-in}
+#jrMini.expanded{display:block;position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(720px,92vw);height:min(560px,82dvh);z-index:12;box-shadow:0 0 0 150vmax #04080c96,0 16px 60px #0007;--mapFooter:45px}
+#jrMini.expanded #jrStreet{pointer-events:auto}
+#jrMini.expanded #jrExpand{position:absolute;bottom:0;left:0;padding:0 17px}
+#jrMini.expanded #jrSketch{height:calc(100% - var(--mapFooter));object-fit:contain}
+#jrMapControls{top:13px;left:50%;transform:translateX(-50%);padding:4px;gap:3px}
+#journey #jrMapControls button{height:34px;font-size:13px;padding:0 13px;gap:6px}
+#journey #jrMapControls button[aria-pressed=true]{background:#baff5119;color:var(--lime)}
+#journey:has(.expanded) #jrBottom,#journey:has(.expanded) .jrTop,#journey:has(.expanded) #coachStrip{visibility:hidden}
+@media(min-width:1210px){#jrMini{width:clamp(216px,17.5vw,270px)}}
+@media(max-width:805px){.choiceMap,.scanMap{flex:none;height:255px;min-height:210px;max-height:none}.scanMap{margin:0 17px 10px}.pcMain .choiceMap{margin:13px 0}}
+@media(max-width:735px),(max-height:530px){
+ #jrMini:not([hidden]):not(.expanded){display:block;width:fit-content;max-width:156px;bottom:calc(var(--pad) + 96px);--mapFooter:34px;border-radius:11px}
+ #jrMini:not(.expanded) #jrSketch{display:none}
+ #jrMini:not(.expanded) #jrStreet{opacity:0;bottom:auto;width:180px;height:125px}
+ #jrMini:not(.expanded) #jrExpand{font-size:12px}
+ #journey[data-surface=loading] #jrMini:not(.expanded){display:none}
+}
+@media(max-height:410px){#jrMini:not(.expanded) #jrTime{display:none}}
+

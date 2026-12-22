@@ -1,0 +1,104 @@
+.tripLinks{display:flex;gap:24px;justify-content:center}
+.tripLinks .textLink{margin:14px 0 0}
+#steps .startHere{width:31px;height:31px;flex:none;border-radius:50%;border:1px solid #ffffff30;color:var(--lime);background:#ffffff08}
+#steps .startHere:hover{background:var(--lime);color:#0c1814}
+#steps .startHere svg{width:16px;height:16px}
+#steps>div:has(.startHere){padding:9px 0;gap:10px}
+[data-stage=journey] :is(#driver,#aerial,header,footer,#player){display:none!important}
+[data-stage=journey] #world{opacity:1;transition:none;filter:brightness(1.16) saturate(1.08)}
+[data-stage=journey] .shade{background:linear-gradient(#04101987,transparent 24%,transparent 66%,#05091096)}
+#journey{--pad:clamp(18px,2.5vw,54px);--glass:linear-gradient(125deg,#19242bf5,#0b1219eb);position:absolute;inset:0;padding:var(--pad);pointer-events:none}
+#journey button,#journey input,#jrBar,#jrEnd{pointer-events:auto}
+#journey button:focus-visible,#journey input:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.jrTop,.jrTools,.jrCue,.jrRow,#jrMini #jrExpand,#jrQuiz div{display:flex;align-items:center;gap:10px}
+.jrTop{justify-content:space-between;align-items:flex-start}
+.jrCue,#jrMini,#jrBar,#jrEnd,#jrFeedback,#jrQuiz button{background:var(--glass);box-shadow:0 12px 38px #02070c4d,inset 0 1px #ffffff09;border:1px solid #ffffff40;border-radius:23px;backdrop-filter:blur(18px);overflow:hidden}
+.jrCue{padding:13px 22px 13px 14px;gap:15px;max-width:min(52%,570px)}
+#jrArrow{width:58px;flex:none;height:58px;padding:6px;background:var(--lime);border-radius:15px;stroke:#10191b;fill:none;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.jrCue div,.jrReadout{min-width:0}
+.jrCue small,#jrQuiz small,#jrEnd small{color:var(--lime);font-weight:740;text-transform:uppercase;letter-spacing:.07em;font-size:12px}
+.jrCue small{display:block;font-size:13px;letter-spacing:.055em}
+.jrCue strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.15;margin-top:5px;font-size:clamp(20px,1.75vw,31px);letter-spacing:-.045em;font-weight:670}
+.jrTools button{height:44px;background:#08111acf;border:1px solid #ffffff52}
+#jrMap{border-radius:26px;padding:0 16px;font-size:14px;font-weight:640}
+#jrMap svg,.jrTools button:hover,#jrMap[aria-pressed=true]{color:var(--lime)}
+#jrStatus{margin:10px 0 0 6px;display:inline-block;background:#06101acc;padding:6px 11px;border-radius:20px;font-size:12px;font-weight:550;color:#e3eaeb;text-shadow:0 2px 6px #0009}
+#jrMini{position:absolute;bottom:var(--pad);width:clamp(174px,15vw,250px);background-color:#112129;background-image:linear-gradient(#c4dce00c 1px,transparent 1px),linear-gradient(90deg,#c4dce00c 1px,transparent 1px),radial-gradient(ellipse at 20% 60%,#244039a6,transparent);background-size:23px 23px,23px 23px,100% 100%}
+#jrMini #jrSketch{width:100%;display:block}
+#jrMini #jrExpand{padding:12px 13px;gap:7px;border-top:1px solid #ffffff29;background:#0c151ee0;font-size:13px;font-weight:630}
+#jrMini #jrTime,.jrReadout small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#jrMini #jrExpand svg{width:16px;height:16px;color:var(--lime);flex:none}
+#jrBottom{position:absolute;left:50%;transform:translateX(-50%);bottom:var(--pad);width:min(94%,660px)}
+#jrBar{padding:8px 16px 13px}
+#jrTimeline{margin:0 4px;position:relative;height:27px}
+#jrTimeline div,#jrSeek{position:absolute;width:100%;inset:0;margin:0;background:none;border:none;padding:0;appearance:none;cursor:pointer}
+#jrTimeline div{top:11px;height:5px;border-radius:5px;background:linear-gradient(to right,var(--lime) var(--done),#ffffff32 var(--done));margin:0 6px;width:calc(100% - 12px)}
+#jrTimeline i{position:absolute;top:50%;transform:translate(-50%,-50%);width:9px;height:9px;background:white;border-radius:50%;border:1px solid #25332a}
+#jrSeek::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px #203312}
+#jrSeek::-moz-range-thumb{background:var(--lime);border:0}
+.jrRow{gap:9px}
+.jrRow button{font-size:14px;font-weight:640;white-space:nowrap;padding:0 15px;border:1px solid #ffffff1f;border-radius:14px;height:44px;background:#ffffff0d;gap:5px}
+#jrPlay{border-radius:50%;width:43px;flex:none;padding:0;background:#ffffff1c}
+#jrSpeed{width:51px}
+#jrPractice[aria-pressed=true]{color:var(--lime);background:#b5ff4312;border-color:#c0ff5940}
+.jrRow button:hover,#jrPlay:hover{background:#ffffff25}
+#jrSkip{background:var(--lime);color:#101819;font-weight:720}
+#jrSkip:hover{background:#d7ff94}
+#jrSkip svg{width:21px;stroke-width:2.4}
+.jrReadout{margin:0 auto 0 5px;flex:1}
+.jrReadout b{font-size:16px;letter-spacing:-.03em}
+.jrReadout small{color:#c6d4dd;display:block;font-size:12px;margin-top:3px}
+#jrQuiz{text-align:center;text-shadow:0 2px 15px #000,0 4px 7px #000}
+#app:has(#jrQuiz:not([hidden])) .shade{background:linear-gradient(#03101b55,transparent 42%,#080d14fa)}
+#jrQuiz h2,#jrEnd h2{font-size:clamp(26px,2.5vw,40px);letter-spacing:-.047em;text-wrap:balance;margin:8px 0 19px}
+#jrQuiz button{flex:1;padding:17px 12px;font-weight:660;font-size:17px;border-radius:18px;gap:10px}
+#jrQuiz button:hover{color:var(--lime);border-color:var(--lime)}
+#jrQuiz kbd{margin:0}
+#jrFeedback{width:fit-content;max-width:100%;margin:0 auto 14px;padding:13px 20px;border-radius:18px;color:var(--lime);font-size:15px;line-height:1.45;text-align:center}
+#jrFeedback.miss{color:#ffae89}
+#jrEnd{margin:auto;width:min(96%,480px);text-align:center;padding:26px}
+#jrEnd p{color:#c4d0d4;margin:0 0 20px}
+#jrEnd button{margin:5px;padding:0 17px;height:48px}
+@media(max-width:1080px){
+ #jrMini{width:150px;bottom:calc(var(--pad) + 119px)}
+ #jrMini #jrExpand{padding:8px 10px;font-size:11px}
+ .jrTools{gap:6px}
+ .jrCue{padding:10px 15px 10px 10px;gap:10px}
+ #jrArrow{width:46px;height:46px}
+}
+@media(max-width:735px),(max-height:530px){
+ #journey{--pad:13px}
+ #jrFull,#jrMap span,#jrMini{display:none}
+ .jrCue{max-width:calc(100% - 127px);border-radius:16px;gap:8px;padding:8px 10px 8px 8px}
+ .jrCue small,#jrStatus{font-size:10px}
+ .jrCue strong{font-size:16px;margin-top:4px}
+ #jrArrow{width:36px;height:36px;border-radius:10px;padding:4px}
+ .jrTools button,#jrMap{width:36px;height:36px;padding:0}
+ #jrStatus{margin:7px 0 0;max-width:85vw;line-height:1.4}
+ #jrBar{padding:4px 10px 10px;border-radius:18px}
+ .jrRow{gap:5px}
+ .jrRow button,#jrPlay,#jrSpeed{height:36px;font-size:12px;padding:0 9px;border-radius:12px}
+ #jrPlay,#jrSpeed{width:36px}
+ #jrPlay{border-radius:50%}
+ #jrSkip svg{display:none}
+ .jrReadout{margin:0 2px}
+ .jrReadout b{font-size:12px;white-space:nowrap}
+ .jrReadout small{font-size:10px}
+ #jrQuiz button{font-size:14px;flex-direction:column;padding:12px 4px;gap:5px}
+ #jrQuiz div{gap:6px}
+ #jrQuiz kbd{font-size:12px}
+ #jrEnd button{font-size:13px;margin:3px;padding:0 10px}
+ #jrFeedback{font-size:13px;padding:10px 13px}
+}
+@media(max-width:380px){
+ #jrBar{padding-inline:6px}
+ .jrRow button{padding:0 6px;font-size:11px}
+ .jrReadout small{display:none}
+ .jrReadout b{white-space:normal;font-size:11px}
+}
+@media(max-height:530px){
+ #jrBottom{max-width:520px}
+ #jrQuiz button{flex-direction:row}
+ #jrQuiz h2{margin:4px 0 8px;font-size:21px}
+}
+

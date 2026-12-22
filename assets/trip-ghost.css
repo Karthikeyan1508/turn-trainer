@@ -1,0 +1,69 @@
+.tripGhost{display:flex;align-items:center;border-radius:13px;min-height:60px;background:linear-gradient(112deg,#153445ab,#172631a8);border:1px solid #7cd4ff42;color:#e5f6ff;padding:4px 6px;gap:3px;margin-top:12px;min-width:0}
+.tripGhost>span{margin:0 auto 0 6px;font-size:13px}
+#tripUI .tripGhost button{border:0;padding:0 9px;min-width:0;display:inline-flex;align-items:center;gap:7px;border-radius:9px;font-size:13px;font-weight:570;background:transparent;color:#a3dfff;height:39px;margin:0}
+#tripUI .tripGhost .ghostStart{flex:1;justify-content:start;height:51px;color:#fff;text-align:left;padding-left:8px;font-size:15px;letter-spacing:-.02em;gap:11px}
+#tripUI .ghostStart span{display:block;min-width:0;line-height:1.4;overflow:hidden}
+#tripUI .ghostStart small{display:block;color:#b4cbd9;font-weight:460;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:0}
+#tripUI .tripGhost .ghostStart svg:first-child{width:31px;height:31px;color:#96dcff;background:#75caff17;flex:none;padding:6px;border-radius:9px}
+#tripUI .tripGhost .ghostStart svg:last-child{margin-left:auto;color:#a3dfff}
+#tripUI .tripGhost button:hover{background:#7ed5ff14}
+#tripUI .tripGhost .ghostKeys{border-left:1px solid #8bd6ff33;border-radius:0 8px 8px 0}
+#tripUI .tripGhost .ghostErase{width:30px;flex:none;padding:0;color:#aac2cf}
+#tripUI .tripGhost .ghostErase:hover{color:#ffaf8f}
+#tripRace:not([hidden]){display:flex;align-items:center;gap:7px;width:fit-content;font-variant-numeric:tabular-nums;font-size:13px;border-radius:12px;line-height:1.28;padding:10px 13px;margin-top:9px;max-width:50%;background:#08141ff0;border:1px solid #77cfff66;box-shadow:0 4px 18px #0003}
+#tripRace strong,#tripRace svg{color:#98ddff;flex:none}
+#tripRace span{padding-left:10px;margin-left:3px;border-left:1px solid #b6d5ed47;font-weight:550;color:#eef6fb}
+#tripRace svg{height:17px;width:17px}
+#tripRival{position:absolute;translate:-50% -100%;pointer-events:none;white-space:nowrap;color:#d1f2ff;background:#0d344fe8;border:1px solid #7dd5ff99;border-radius:10px;padding:6px 10px;font-size:12px;letter-spacing:-.01em;font-weight:640;box-shadow:0 4px 15px #0003}
+#tripRival.oldMiss{color:#ffd4c7;border-color:#ff926d;background:#471f19ea}
+#journey.routeRace #jrTimeline i.oldMiss{background:#ff855e;box-shadow:0 0 0 3px #251a1c}
+#journey.routeRace #jrSeek{pointer-events:none}
+#journey #turnClock:not([hidden]){display:block;width:fit-content;margin:7px auto;padding:6px 12px;color:#b7e6ff;font-weight:620;font-size:14px;letter-spacing:0;font-variant-numeric:tabular-nums;white-space:pre;border-radius:9px;background:#0b2334e8;border:1px solid #76cfff55;text-shadow:none}
+#tripComparison{border-radius:14px;padding:9px 14px;margin:0 0 14px;background:#78ccff0d;border:1px solid #9ad5ff33;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}
+#tripComparison div{display:grid;grid-template-columns:1.65fr 1fr 1fr;gap:6px;padding:5px 0;color:#e8f0f4}
+#tripComparison span:not(:first-child){font-weight:600;text-align:right}
+#tripComparison div:first-child{font-size:12px;color:#abdbfc;padding-bottom:8px;margin-bottom:3px;border-bottom:1px solid #ffffff19}
+#tripComparison div span:last-child,#tripComparison b{color:var(--lime)}
+#tripComparison b{display:block;padding:7px 0 3px;text-align:center;font-size:13px}
+.pcRows i{position:relative}
+.pcRows i .savedRoute{position:absolute;right:-6px;bottom:-6px;color:#99e4ff;background:#0e2134;box-shadow:0 0 0 1px #72d5ff66;padding:2px;border-radius:5px}
+#tripComparison details{border-top:1px solid #ffffff1f;margin-top:8px;padding-top:6px;pointer-events:auto}
+#tripComparison summary{color:#b7e6ff;cursor:pointer;font-size:13px;text-align:center;padding:4px}
+#tripComparison details div{font-size:12px}
+#tripComparison details div span:first-child{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#tripComparison details div span.won{color:#bbf888}
+#tripComparison b.slower,#tripComparison details div span.missed{color:#ffb29b}
+#journey.routeRace #jrEnd{pointer-events:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#journey.routeRace #jrEnd:has(details[open]){max-height:85dvh}
+@media(min-width:751px){
+ #journey.routeRace #jrEnd:has(details[open]){width:min(96%,545px);padding:18px 24px}
+ #journey.routeRace #jrEnd:has(details[open]) #jrReview{padding:8px 11px;margin-bottom:8px;font-size:13px}
+ #tripComparison:has(details[open]){margin-bottom:8px;padding-block:6px}
+ #tripComparison:has(details[open]) div{padding-block:3px}
+ #tripComparison details div{grid-template-columns:2.25fr 1fr 1fr}
+ #journey.routeRace #jrEnd:has(details[open]) button{height:42px;margin:4px}
+}
+@media(max-width:355px){.pcRows i:has(.savedRoute){display:flex;align-items:center;justify-content:center;font-size:0;background:transparent;width:15px}.pcRows i .savedRoute{position:static}}
+#journey.routeRace #jrEnd h2{font-size:28px;margin-bottom:8px}
+#journey.routeRace #jrEnd p{margin-bottom:12px}
+#journey.routeRace:has(#jrEnd:not([hidden])) #jrStatus{display:none}
+@media(max-width:940px){#tripUI .tripGhost button{padding:0 6px;font-size:12px}#tripUI .tripGhost .ghostStart{gap:6px;font-size:14px}#tripUI .ghostStart small{font-size:11px}}
+@media(max-width:750px){
+ .scanRight .tripGhost{order:5;margin:0 14px 13px}
+ #tripRace:not([hidden]){font-size:12px;padding:8px;max-width:100%;margin-top:6px;gap:5px}
+ #tripRace span{padding-left:7px}
+ #tripRival{font-size:10px;padding:4px 6px}
+ #tripComparison{font-size:13px;padding:8px 10px}
+ #tripComparison div:first-child{font-size:11px}
+ #journey.routeRace #jrEnd h2{font-size:22px}
+ #journey.routeRace #jrEnd button{font-size:12px;padding-inline:9px}
+ #journey.routeRace #jrStatus{display:none}
+}
+@media(max-width:395px){#tripUI .ghostStart svg:last-child,#tripUI .ghostKeys svg{display:none}#tripUI .tripGhost .ghostStart{padding:0 4px}#tripUI .tripGhost{gap:1px}}
+@media(max-height:540px) and (orientation:landscape){
+ #tripRace:not([hidden]){width:fit-content;font-size:11px;max-width:49%;padding:6px}
+ #journey.routeRace #jrStatus{display:none}
+ #journey #turnClock:not([hidden]){display:inline-block;margin:0 0 0 6px;font-size:11px}
+ #journey.routeRace #jrEnd{max-height:75dvh}
+ #tripRival{display:none}
+}

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d0e">
+<title>Turn Trainer · Hebbal Flyover</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/maps/mappls-maps-gl.css">
+<link rel="stylesheet" href="assets/ui.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="assets/challenge.css">
+<link rel="stylesheet" href="assets/studio.css">
+<link rel="stylesheet" href="assets/journey.css">
+<link rel="stylesheet" href="assets/skin.css">
+<link rel="stylesheet" href="assets/universe.css">
+<link rel="stylesheet" href="assets/coach.css">
+<link rel="stylesheet" href="assets/lab.css">
+<link rel="stylesheet" href="assets/trip-ghost.css">
+<link rel="stylesheet" href="assets/world-drive.css">
+<link rel="stylesheet" href="assets/navigation.css">
+<link rel="preload" href="assets/approach.png" as="image">
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+ <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+ <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 9l6 6m0-6-6 6"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+ <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5"/></symbol>
+ <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M9.3 9.1a2.75 2.75 0 1 1 4.1 2.5c-.95.5-1.4 1-1.4 2M12 17h.01"/></symbol>
+ <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
+ <symbol id="exit" viewBox="0 0 32 32"><path d="M23 28v-6q0-4-3-7L9 5M8 16V5h11"/></symbol>
+ <symbol id="straight" viewBox="0 0 32 32"><path d="M16 28V4M6 14 16 4l10 10"/></symbol>
+ <symbol id="restart" viewBox="0 0 24 24"><path d="M3 4v6h6m-6 0a9 9 0 1 1 2 8"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8z" fill="currentColor"/></symbol>
+ <symbol id="hold" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+ <symbol id="flag" viewBox="0 0 24 24"><path d="M4 22V3c6-4 10 4 16 0v11c-6 4-10-4-16 0"/><path d="m4 8.5 16 .5M12 4v11"/></symbol>
+ <symbol id="backtime" viewBox="0 0 24 24"><path d="M12 12 22 4v16L12 12ZM2 12l10-8v16L2 12Z"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+ <symbol id="cameraLens" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4"/></symbol>
+ <symbol id="twoRoads" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 3v18"/></symbol>
+ <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+</svg>
+<main id="app" data-stage="choose">
+ <div id="driver" class="scene">
+   <img src="assets/approach.png" alt="Simulated Bengaluru approach with an auto taking the left exit and a car on the flyover.">
+   <svg class="overlay" viewBox="0 0 1672 941" aria-hidden="true">
+    <defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#c1ff52"/><stop offset="1" stop-color="#c1ff52" stop-opacity="0"/></linearGradient></defs>
+    <path fill="url(#fade)" opacity=".85" d="M490 925 Q649 602 495 536 L485 553 441 511 553 517 527 529 Q721 593 700 925Z"/>
+   </svg>
+   <button class="anchor a" data-branch="a" aria-label="A, take the left exit" tabindex="-1"><span>A</span></button>
+   <button class="anchor b" data-branch="b" aria-label="B, continue onto the flyover" tabindex="-1"><span>B</span></button>
+ </div>
+ <div id="aerial" class="scene">
+   <img src="assets/overview.png" alt="Illustrated aerial view of the left branch.">
+   <svg viewBox="0 0 1672 941" aria-hidden="true">
+     <path id="track" d="M720 960 C711 745 758 523 634 381 S213 224 68 219"/>
+     <path id="trail"/>
+     <g id="locator"><circle r="27" fill="#101613" stroke="white" stroke-width="3"/><path fill="#c1ff52" d="M0-18 15 14 0 8-15 14Z"/></g>
+   </svg>
+ </div>
+ <div id="world"></div><canvas id="road" aria-label="Simulated 3D driving rehearsal"></canvas>
+ <canvas id="windscreen" hidden aria-hidden="true"></canvas>
+ <div class="shade"></div>
+ <header></header>
+ <div id="sceneMenu"></div>
+ <section id="ask" class="console"></section>
+ <section id="feedback" class="console" hidden aria-live="polite">
+   <div class="verdict"><svg><use href="#check"/></svg><span></span></div>
+   <h2>Take the left exit</h2>
+   <p>From the airport, stay left of the striped divider for Outer Ring Road toward Nagawara.</p>
+   <div class="actions">
+     <button class="primary" id="replay"><svg><use href="#play"/></svg><span>Watch replay</span></button>
+     <button id="native" class="secondary" hidden><svg><use href="#cube"/></svg><span>Mappls 3D</span></button><button class="secondary" data-reset>Retry</button>
+   </div>
+ </section>
+ <section id="player" class="console" hidden>
+   <div class="guidance">
+    <svg aria-hidden="true"><use href="#exit"/></svg>
+    <div><span id="camera"></span><h2 id="cue"></h2></div>
+   </div>
+   <div class="transport">
+     <button class="circle" id="again" aria-label="Restart replay" title="Restart replay"><svg><use href="#restart"/></svg></button>
+     <button class="circle" id="pause" aria-label="Pause" title="Pause"><svg><use href="#hold"/></svg></button>
+     <div class="bar"><div id="progress"></div><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Replay position"></div>
+     <span id="remaining"></span>
+     <button class="secondary" id="switchView" hidden>Driver view</button>
+     <button class="secondary" data-reset>Retry</button><button class="primary" id="next">Next →</button>
+   </div>
+ </section>
+ <section id="journey" hidden aria-label="Train my route in 3D"></section>
+ <section id="race" hidden aria-label="Beat the detour">
+  <div class="raceTop">
+   <div class="round">
+    <svg class="checkered" viewBox="0 0 36 38" aria-hidden="true"><g transform="skewX(-12) translate(8 2)" fill="currentColor">
+     <path d="M0 0h3v33H0zM5 0h22v21H5z"/>
+     <path d="M5 0h5.5v7H5zm11 0h5.5v7H16zM10.5 7H16v7h-5.5zm11 0H27v7h-5.5zM5 14h5.5v7H5zm11 0h5.5v7H16z" fill="#15210c"/>
+    </g></svg>
+    <div><strong id="raceName">Beat the detour</strong><div class="progressRow"><b id="leg"></b><div id="pips" aria-hidden="true"><i></i><i></i><i></i></div></div></div>
+   </div>
+   <div id="raceTools">
+    <div id="raceConditions"></div>
+    <button class="circle" id="raceView" aria-label="Driver view" title="Driver view (V)"><svg><use href="#cameraLens"/></svg></button>
+    <button class="circle" id="raceSound"><svg><use href="#sound"/></svg></button>
+    <button class="circle" id="raceScreen"><svg><use href="#expand"/></svg></button>
+    <button class="circle" id="leave" title="Exit challenge (Esc)" aria-label="Exit challenge"><svg><use href="#x"/></svg></button>
+   </div>
+  </div>
+  <div id="destination">
+   <div class="eyebrow"><svg><use href="#pin"/></svg><span id="roadName"></span></div>
+   <h2 id="goal"></h2><div id="origin"></div>
+  </div>
+  <button class="roadPick" id="beaconA" aria-label="Choose road A" tabindex="-1"><span>A</span></button>
+  <button class="roadPick" id="beaconB" aria-label="Choose road B" tabindex="-1"><span>B</span></button>
+  <div id="you" class="pin">You</div><div id="fastPin" class="pin"></div><div id="slowPin" class="pin"></div>
+  <section id="dual" hidden aria-label="Parallel Universe">
+    <div id="dualMap" hidden><div id="dualTrack"></div><div id="dualCaption"></div></div>
+    <div class="dualSide" id="dualA"><div class="dualLabel"><b>A</b><div><small></small><strong></strong></div></div><div class="dualData"></div></div>
+    <div class="dualSide" id="dualB"><div class="dualLabel"><b>B</b><div><small></small><strong></strong></div></div><div class="dualData"></div></div>
+    <div class="dualDock">
+     <button id="dualPause" aria-label="Pause comparison"><svg><use href="#hold"/></svg></button>
+     <div class="dualSeek"><div><span id="dualStep"></span><time id="dualTime"></time></div>
+      <input type="range" id="dualScrub" aria-label="Comparison playback" min="0" max="1000" value="0"></div>
+     <button id="dualSkip">Results <svg><path d="m5 6 6 6-6 6m8-12 6 6-6 6"/></svg></button>
+    </div>
+  </section>
+  <div id="raceBottom">
+   <aside id="ghostTime" hidden></aside>
+   <aside id="priorCar" hidden>Previous run</aside>
+   <div id="pickLane">
+    <div id="approach"><span>Choose your road</span><span id="metres"></span></div>
+    <div class="choices">
+     <button id="goLeft" class="choice"><kbd>A</kbd>Left exit<svg class="lane" viewBox="0 0 102 88" aria-hidden="true">
+      <path d="M35 91C41 51 47 42 24 0H57C92 38 89 62 104 91Z" fill="currentColor" opacity=".09"/>
+      <path d="M32 91C38 51 44 42 21 0M60 0C95 38 92 62 107 91" fill="none" stroke="currentColor" opacity=".43" stroke-width="1.4"/>
+      <path d="M51 16 26 15 31 39 38 30Q57 44 58 74H76Q73 38 44 24Z" fill="currentColor"/>
+     </svg></button>
+     <button id="goRight" class="choice"><kbd>B</kbd><span></span><svg class="lane" viewBox="0 0 102 88" aria-hidden="true">
+      <path d="M14 91 40 0H74L101 91Z" fill="currentColor" opacity=".09"/>
+      <path d="M11 91 37 0M77 0 104 91" fill="none" stroke="currentColor" opacity=".43" stroke-width="1.4"/>
+      <path d="M57 12 35 39 51 33 47 74H67L63 33 79 39Z" fill="currentColor"/>
+     </svg></button>
+    </div>
+   </div>
+   <div id="following" role="status"><svg><use href="#straight"/></svg><span></span></div>
+   <div id="impact">
+    <div id="ghostDiff" hidden></div>
+    <div class="impactTop">
+     <div class="numbers" aria-live="polite">
+      <div id="outcome"></div><h2 id="impactValue"></h2>
+     </div>
+     <button id="routeGraph" title="Inspect both routes" aria-label="Inspect route comparison"></button>
+    </div>
+    <div id="times"></div>
+    <div id="source"></div>
+    <button id="watchBoth"><svg><use href="#twoRoads"/></svg>Replay Parallel Universe</button>
+    <button id="raceAgain" hidden>Race this attempt</button>
+    <div class="actions">
+     <button id="rewind" class="secondary"><svg><use href="#backtime"/></svg>Rewind</button>
+     <button id="advance" class="primary"><span></span><svg><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    </div>
+   </div>
+  </div>
+  <div id="finish">
+   <div class="finishTop">
+    <div id="ring"><span id="fraction"></span></div>
+    <div><div class="overline">Challenge complete</div><h2 id="tally"></h2><p>Based on your first choices</p></div>
+   </div>
+   <div id="rounds"></div>
+   <div class="actions"><button class="secondary" id="done">Practice</button><button class="primary" id="rematch"><svg><use href="#restart"/></svg>Play again</button></div>
+  </div>
+ </section>
+ <footer></footer>
+ <div id="notice" role="status"></div>
+</main>
+<dialog id="routesInfo" aria-labelledby="routesTitle">
+ <button class="circle close" aria-label="Close"><svg><use href="#x"/></svg></button>
+ <div class="overline">Mappls estimates</div><h2 id="routesTitle"></h2>
+ <div id="largeMap"></div><div class="legend"></div>
+ <p class="small">Both routes share the same start and finish. The alternative passes through a waypoint on the other branch. Actual times can vary.</p>
+</dialog>
+<dialog id="guide">
+ <button class="circle close" aria-label="Close"><svg><use href="#x"/></svg></button>
+ <h2>How to play</h2>
+ <p>Press <kbd>C</kbd> for Beat the detour. Pick a branch while the car approaches. It waits for your choice. Rewind to try the other road. Only your first pick counts.</p>
+ <p>Choose the road that leads to the highlighted destination. Watch the turn in 3D, then try the next junction.</p>
+ <div class="keys"><kbd>A</kbd> or <kbd>←</kbd> Left exit</div>
+ <div class="keys"><kbd>B</kbd> or <kbd>→</kbd> Flyover</div>
+ <div class="keys"><kbd>Space</kbd> Watch or restart replay</div>
+ <div class="keys"><kbd>R</kbd> Reset <kbd>F</kbd> Full screen</div><div class="keys"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> Switch junction</div>
+ <p class="small">Practice only. Approach photos are AI-generated. The drive is a reconstruction. Mappls 3D shows the provider’s map. Use current signs and local guidance on the road.</p>
+ <button class="primary close">Got it</button>
+</dialog>
+<dialog id="settings">
+ <button class="circle close" aria-label="Close"><svg><use href="#x"/></svg></button>
+ <h2>Mappls World</h2>
+ <p>Turn Trainer reconnects automatically using the publishable key saved on this computer.</p>
+ <form id="setup">
+  <div id="keyEntry">
+   <label for="key">Publishable key</label>
+   <input type="password" id="key" required autocomplete="off" placeholder="mpk_…" spellcheck="false">
+   <p class="small">Saved locally after connection. <a href="https://developers.mappls.world/docs/quickstart" target="_blank" rel="noopener">Get a key ↗</a></p>
+  </div>
+  <p id="status" role="status"></p>
+  <button class="primary" type="submit" id="activate">Save and connect</button>
+ </form>
+ <button class="primary" id="retry" hidden>Retry connection</button>
+ <button class="secondary" id="disconnect" hidden>Use local routes</button>
+ <button id="forget" hidden>Forget saved key</button>
+</dialog>
+<dialog id="studio" class="suite" aria-label="Train my route">
+ <button class="circle close" aria-label="Close"><svg><use href="#x"/></svg></button>
+ <div id="tripUI"></div>
+</dialog>
+<dialog id="coachSettings" aria-label="AI driving coach settings"></dialog>
+<script src="assets/three.min.js"></script>
+<script>if(location.protocol==='file:') document.write('<script src="assets/offline.js"><\/script>')</script>
+<script src="assets/conditions.js"></script>
+<script src="assets/drive.js"></script>
+<script src="assets/route-road.js"></script>
+<script src="assets/coach.js"></script>
+<script src="assets/trip-ghost.js"></script>
+<script src="assets/shell.js"></script>
+<script src="app.js"></script>
+<script src="assets/insights.js"></script>
+<script src="assets/captured-road.js"></script>
+<script src="assets/world-drive.js"></script>
+<script src="assets/mappls-compare.js"></script>
+<script src="assets/navigation.js"></script>
+<script src="assets/journey.js"></script>
+<script src="assets/trip.js"></script>
+<script src="assets/universe.js"></script>
+<script src="assets/challenge.js"></script>
+</body>
+</html>
+

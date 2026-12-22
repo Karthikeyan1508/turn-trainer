@@ -1,0 +1,24 @@
+@custom-variant dark (&:is(.dark *));
+@theme {
+ --color-background:#0c0e11;
+ --color-foreground:#f8f9fa;
+ --color-card:#14171c;
+ --color-card-foreground:#f9fafb;
+ --color-primary:#c0ff59;
+ --color-primary-foreground:#10170a;
+ --color-secondary:#23272c;
+ --color-secondary-foreground:#fff;
+ --color-accent:#2a2f35;
+ --color-accent-foreground:#fff;
+ --color-input:#ffffff29;
+ --color-border:#ffffff1f;
+ --color-ring:#c0ff59;
+ --color-popover:#181b1f;
+ --color-popover-foreground:#fff;
+ --color-muted:#23272b;
+ --color-muted-foreground:#a4adb6;
+ --color-destructive:#ff986f;
+ --radius-md:10px;
+ --radius-lg:14px;
+ --radius-xl:18px;
+}

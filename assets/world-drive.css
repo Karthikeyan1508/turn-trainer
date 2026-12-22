@@ -1,0 +1,38 @@
+#app[data-stage=journey]:not(.cinema) #journeyWeather{display:inline-flex}
+#app[data-stage=journey] #world{filter:none}
+#journey #jrMap[aria-pressed=true]{color:var(--lime);background:#baff5112}
+#journey[data-surface=world] #jrStatus:before,#journey[data-surface=loading] #jrStatus:before{
+ content:"";display:inline-block;width:7px;height:7px;background:var(--lime);box-shadow:0 0 9px #baff5166;border-radius:50%;margin-right:7px;vertical-align:1px}
+#journey[data-surface=loading] #jrStatus:before{background:#90d5ff;animation:mapPulse 1.3s infinite}
+@keyframes mapPulse{50%{opacity:.35}}
+#journey #jrStatus{pointer-events:auto}
+#journey #captureSwitch{display:inline-flex;margin:6px 0 0 6px;color:#ebf4ff;background:#0e141af0;padding:6px 11px;font-size:12px;align-items:center;border-radius:20px;border:1px solid #ffffff22}
+#journey #captureSwitch[aria-pressed=true]{color:#baff51;border-color:#baff514d}
+#captureSwitch[hidden],#journey:has(#jrEnd:not([hidden])) #captureSwitch{display:none!important}
+#world .capturedScene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@keyframes jrSpin{to{transform:rotate(360deg)}}
+
+@media(max-width:750px){
+ #journey.routeRace[data-surface=loading] #jrStatus{display:inline-flex}
+ #journey.routeRace[data-surface=world] #jrMap{outline:1px solid #c0ff5940}
+ #journey .jrTools{flex:none}
+}
+
+
+/* The route map fills the stage until the street-level scene is drawable. */
+#journey{isolation:isolate}
+#journey[data-surface=loading] #jrMini:not(.expanded){
+ display:block;position:absolute;inset:0;width:100%;max-width:none;height:100%;border:0;border-radius:0;box-shadow:none;z-index:-1;
+ background:radial-gradient(ellipse at 45% 55%,#203342,#0c151e);pointer-events:none;backdrop-filter:none}
+#journey[data-surface=loading] #jrMini:not(.expanded) #jrStreet{width:100%;height:100%;inset:0}
+#journey[data-surface=loading] #jrMini[data-guidance=ready]:not(.expanded) #jrStreet{opacity:1}
+#journey[data-surface=loading] #jrMini:not(.expanded) #jrSketch{display:block;position:absolute;inset:0;margin:auto;width:min(85vw,800px);height:auto}
+#journey[data-surface=loading] #jrMini:not(.expanded) #jrExpand{display:none}
+#journey[data-surface=loading] #jrMini:not(.expanded):after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#050c1580,transparent 28%,transparent 73%,#02081055)}
+#journey[data-surface=loading]:has(#jrQuiz:not([hidden])) #jrStreet,#journey[data-surface=loading]:has(#jrQuiz:not([hidden])) #jrSketch{filter:blur(24px) brightness(.55)}
+#journey[data-surface=loading] #jrStatus:before{background:none;box-shadow:none;width:10px;height:10px;border:2px solid #91cfff50;border-top-color:#91cfff;animation:jrSpin .9s linear infinite;vertical-align:-1px}
+#app[data-stage=journey]:not(.cinema) #windscreen:not([hidden]){display:block}
+#app[data-stage=journey]:not(.cinema) #world{filter:contrast(1.045) saturate(1.08)}
+#app[data-stage=journey]:not(.cinema) .shade{background:linear-gradient(180deg,#09121f40,transparent 26%,transparent 74%,#03081055),radial-gradient(ellipse at center,transparent 52%,#09131d25)}
+@media(prefers-reduced-motion:reduce){#journey[data-surface=loading] #jrStatus:before{animation:none}}
+@media(max-width:735px){#journey[data-surface=loading] #jrBottom{bottom:31px}}

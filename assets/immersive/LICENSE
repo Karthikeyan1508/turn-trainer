@@ -1,0 +1,40 @@
+Mappls World SDK Licence
+
+Copyright © 2026 CE Info Systems Limited. All rights reserved.
+
+1. What this covers. This licence covers the Mappls World software development kit you received with it: its
+code in source or compiled form, its styles, shaders and other assets, and its documentation ("the SDK"). The Mappls
+World service the SDK talks to, and the map and its data, are covered by the Mappls World Terms of Use
+(https://mappls.world/legal/terms), not by this licence.
+
+2. What you may do. As long as you keep to this licence and to the Terms of Use, you may, free of charge:
+(a) install and use the SDK to build, test and run your own applications that use the Mappls World service with a
+key from the Mappls World developer console; (b) include the SDK, unmodified and in compiled or bundled form, inside
+those applications and distribute them to your users; (c) make the copies that (a) and (b) need, and back-up copies.
+
+3. What you may not do. You may not: (a) distribute the SDK by itself, or as part of another SDK, library or
+development tool; (b) modify it, or decompile, disassemble or otherwise reverse-engineer it, except where the law
+gives you that right whatever a licence says; (c) use it with any service other than Mappls World, or to build or
+improve a competing map, search, routing or navigation product; (d) remove, hide or change the names, marks and
+notices it shows or carries; (e) use it to get round a key's limits or restrictions; (f) use the Mappls and Mappls
+World names and logos other than to say, truthfully, that your application uses Mappls World.
+
+4. Open-source parts. The SDK includes software under open-source licences, listed in the notices file that
+ships with it. Those licences apply to those parts, and nothing here limits the rights they give you.
+
+5. Versions and change. We may publish new versions and stop supporting old ones. What we promise about change
+to the service is in the Terms of Use ("Versions and change").
+
+6. Ownership. The SDK is licensed, not sold. Everything this licence does not expressly allow stays with us.
+
+7. No warranty. The SDK is provided "as is", without warranty of any kind, to the extent the law allows.
+
+8. Our responsibility. The section "Our responsibility to you" of the Terms of Use applies to the SDK as it does
+to the service.
+
+9. Ending. This licence ends when you stop using the SDK, or when we end it because you broke it or the Terms of
+Use. When it ends you stop distributing the SDK in new versions of your applications. Copies already in your users'
+hands may stay there; they may stop working when a key is revoked.
+
+10. Law. This licence is governed by the law of India. The courts at New Delhi, India, have jurisdiction over
+any dispute about it.
